@@ -25,6 +25,8 @@ urlpatterns = [
     path("sitemap.xml", sitemap),
     path("api/v2/", api_router.urls),
     path("__debug__/", include(debug_toolbar.urls)),
+    path('cart/', include('rootapp.cart.urls', namespace='cart')),
+    path('orders/', include('rootapp.orders.urls', namespace='orders')),
 ]
 
 

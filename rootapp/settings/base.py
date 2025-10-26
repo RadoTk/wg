@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     "rootapp.locations",
     "rootapp.recipes",
     "rootapp.search",
+    "rootapp.store",
+    "rootapp.cart",
+    "rootapp.orders",
     # htmx
     "django_htmx",
 
@@ -80,7 +83,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    
+    "channels",
 ]
+
+#FIXE(AR): ajout de clé pour stocker le panier dans la session
+CART_SESSION_ID = 'cart'
+
 
 MIDDLEWARE = [
     # Uncomment to enable django-debug-toolbar
@@ -258,3 +267,17 @@ if "CSP_DEFAULT_SRC" in os.environ:
         CSP_FRAME_SRC = os.environ.get("CSP_FRAME_SRC").split(",")
     if "CSP_REPORT_URI" in os.environ:
         CSP_REPORT_URI = os.environ.get("CSP_REPORT_URI")
+
+ASGI_APPLICATION = 'rootapp.asgi.application'
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",  
+    }
+}
+
+
+
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
+STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY")
+STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
